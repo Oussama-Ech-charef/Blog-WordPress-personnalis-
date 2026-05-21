@@ -1,0 +1,3419 @@
+/* ========================================
+   WPWriter Base Styles (shared)
+   All layout/structure CSS - colors via CSS variables
+   Version: 3.0.9
+   ======================================== */
+
+/* ===== Text Selection Highlight ===== */
+::selection {
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+    color: #FFFFFF;
+}
+::-moz-selection {
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+    color: #FFFFFF;
+}
+
+/* ===== Hide Astra featured image & entry title on single posts/pages ===== */
+/* WPWriter content includes its own H1 and hero images */
+.ast-single-post-featured-section,
+.single .post-thumb,
+.page .post-thumb {
+    display: none !important;
+}
+
+/* ===== Global Styles & Typography ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+body, .ast-separate-container {
+    background-color: var(--bg-cream, var(--bg-off-white, #FAFAF7)) !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    color: var(--text-body, #4A4A4A);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.site-content, #content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-title, .entry-title a {
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-dark, #2C2C2C);
+}
+
+p {
+    margin-bottom: 1.3em;
+    text-align: right;
+    color: var(--text-body, #4A4A4A);
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+}
+
+strong, b {
+    color: var(--heading-dark, var(--wood-dark, #5D4E37));
+    font-weight: 700;
+}
+
+a {
+    color: var(--link-color, var(--brand-accent, #4A7C3F));
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--link-hover, var(--gold-accent, #C8963E));
+}
+
+/* ===== HEADER ===== */
+.ast-main-header-wrap, #masthead, .site-header, header.site-header, .main-header-bar-wrap {
+    background: var(--header-gradient, linear-gradient(135deg, #2C3E50 0%, #1A252F 100%)) !important;
+    background-color: var(--brand-dark, #2C3E50) !important;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25) !important;
+    position: relative !important;
+}
+
+.site-header::after,
+header.site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--header-accent-line, linear-gradient(90deg, var(--brand-accent, #4A7C3F), var(--gold-accent, #C8963E), var(--brand-accent, #4A7C3F)));
+    z-index: 10;
+}
+
+/* Force all header children transparent */
+.ast-primary-header-bar, .ast-primary-header, .main-header-bar,
+.ast-header-break-point .ast-primary-header-bar, .ast-header-break-point .main-header-bar,
+#ast-desktop-header, .ast-desktop-header-content, .ast-builder-header-row,
+.site-header-primary-section-left, .site-header-primary-section-center,
+.site-header-primary-section-right, .ast-builder-layout-element,
+.ast-builder-grid-row, .site-header-section, .ast-above-header,
+.ast-above-header-bar, .ast-above-header-wrap, .ast-above-header-section,
+.site-above-header-wrap, .ast-below-header, .ast-below-header-bar,
+.ast-below-header-wrap, .ast-builder-menu, .ast-builder-menu-1,
+.main-header-bar-navigation, .ast-site-identity, .site-branding {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.ast-primary-header-bar, .main-header-bar, .ast-builder-header-row {
+    min-height: 34px !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+}
+
+/* Override Astra Customizer header height (set via Header → Primary Header → Height) */
+.ast-primary-header-bar .site-primary-header-wrap {
+    min-height: 34px !important;
+}
+.ast-desktop .ast-primary-header-bar .main-header-menu > .menu-item {
+    line-height: 34px !important;
+}
+
+/* ===== Compact header — neutralize Astra Header Builder padding stack =====
+   Astra Header Builder nests several wrappers
+   (.ast-builder-grid-row-container, .ast-builder-grid-row,
+   .ast-builder-layout-element) each with Customizer-tunable padding and
+   min-height. Stacked, they inflate the header past the logo + menu
+   content. Zero them here and anchor the visible breathing room on a
+   single outer wrap. Sites that want more headroom should override
+   .ast-main-header-wrap padding in Customizer, not the inner wrappers. */
+#masthead .ast-main-header-wrap,
+#masthead .main-header-bar-wrap,
+#masthead .ast-builder-grid-row-container,
+#masthead .ast-builder-grid-row,
+#masthead .ast-builder-layout-element {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#masthead .ast-main-header-wrap,
+#masthead .main-header-bar-wrap {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+#masthead .ast-builder-grid-row {
+    align-items: center !important;
+}
+
+/* Site identity — flex row so logo + title sit on one line and the
+   wrapper collapses to content height. Per-site logo/title sizes and
+   max-height caps remain a Customizer concern. */
+#masthead .site-branding,
+#masthead .ast-site-identity,
+#masthead .ast-site-title-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+/* ===== Site Branding ===== */
+.site-title, .site-title a, .ast-site-title-wrap .site-title,
+.ast-site-title-wrap a, .site-branding .site-title,
+.ast-site-identity .site-title, .site-header .site-title,
+#masthead .site-title {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3) !important;
+    font-size: 1.4rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    margin-right: 4px;
+}
+
+.site-description, .ast-site-title-wrap .site-description, .site-branding .site-description {
+    color: var(--brand-light, #81C784) !important;
+    font-size: 0.9rem !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.custom-logo-link img, .ast-site-identity .custom-logo-link img, .site-logo-img img {
+    max-height: 50px !important;
+    width: auto !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Neutralize logo wrappers — the <span class="site-logo-img"> and
+   <a class="custom-logo-link"> around the logo img are inline elements
+   that inherit the theme's ~1.6 line-height, reserving a phantom
+   descender strip below the image that inflates the header row.
+   Force inline-flex + line-height:1 so the wrappers hug the image. */
+.site-branding .site-logo-img,
+.site-branding .custom-logo-link,
+.ast-site-identity .site-logo-img,
+.ast-site-identity .custom-logo-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ===== Navigation Menu (underline style - default) ===== */
+.main-header-menu a, .ast-header-custom-item a, .main-navigation a,
+.ast-nav-menu a, .ast-builder-menu a, .menu-item a,
+nav .menu-item a, #ast-desktop-header .menu-item a {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 4px 14px !important;
+    background: transparent !important;
+    border: none !important;
+    text-decoration: none !important;
+    border-bottom: 2px solid transparent !important;
+    transition: all 0.25s ease;
+    border-radius: 4px;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+}
+
+.main-header-menu a:hover, .ast-nav-menu a:hover, .ast-builder-menu a:hover,
+.site-header .menu-item > a:hover, nav .menu-item a:hover {
+    color: var(--nav-hover, #A5D6A7) !important;
+    border-bottom-color: var(--nav-hover, #A5D6A7) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.current-menu-item > a, .current_page_item > a, .current-menu-ancestor > a,
+.main-header-menu .current-menu-item > a, .ast-builder-menu .current-menu-item > a,
+#ast-desktop-header .current-menu-item > a, nav .current-menu-item > a {
+    color: var(--nav-hover, #A5D6A7) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-bottom-color: var(--nav-hover, #A5D6A7) !important;
+    font-weight: 700 !important;
+}
+
+/* Submenu/Dropdown */
+.site-header .nav-menu li ul,
+.site-header .ast-nav-menu li ul,
+.ast-nav-menu ul ul,
+.sub-menu {
+    background-color: var(--submenu-bg, #1A3A1A) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+    padding: 6px 0 !important;
+    z-index: 9999 !important;
+    /* Small positive drop keeps the submenu clear of header accent lines;
+       the 50px invisible bridge below still covers the hover gap. */
+    margin-top: 4px !important;
+}
+
+.sub-menu .menu-item a,
+.site-header .nav-menu li ul li a,
+.site-header .ast-nav-menu li ul li a {
+    padding: 10px 18px !important;
+    font-size: 0.9rem !important;
+}
+
+.sub-menu .menu-item a:hover,
+.site-header .nav-menu li ul li a:hover,
+.site-header .ast-nav-menu li ul li a:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--nav-hover, #A5D6A7) !important;
+}
+
+/* JS-managed submenu hover: keeps submenu open during mouse travel across gap */
+.menu-item-has-children.wpwriter-open > .sub-menu,
+.ast-desktop .menu-item-has-children:hover > .sub-menu {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Invisible bridge above dropdown - works once submenu is kept visible by JS */
+.menu-item-has-children > .sub-menu::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+}
+
+/* Invisible bridge on the side for nested fly-out submenus */
+.sub-menu .menu-item-has-children > .sub-menu::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 100%;
+    width: 25px;
+    height: 100%;
+    background: transparent;
+}
+.sub-menu .menu-item-has-children > .sub-menu.wpwriter-flip::after {
+    right: auto;
+    left: 100%;
+}
+
+/* Submenu edge-overflow fix: flip nested submenus that would go off-screen */
+.sub-menu.wpwriter-flip {
+    right: auto !important;
+    left: 100% !important;
+}
+
+/* ===== CONTENT AREA ===== */
+.site-content {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 44px 48px 96px !important;
+    max-width: 1140px !important;
+    margin: 0 auto !important;
+}
+
+/* Astra's default #primary margin-top (64px) stacks with .site-content padding — reduce it */
+.single-post #primary,
+.page #primary {
+    margin-top: 0 !important;
+}
+
+.blog .site-content, .archive .site-content {
+    max-width: 1140px !important;
+    padding: 20px 34px 90px !important;
+}
+
+.blog #primary, .archive #primary {
+    margin-top: 32px !important;
+}
+
+/* Astra sidebar/page-builder modes need extra top padding since they lack default spacing */
+body.ast-right-sidebar.blog #content,
+body.ast-left-sidebar.blog #content,
+body.ast-page-builder-template.blog #content,
+body.ast-right-sidebar.archive #content,
+body.ast-left-sidebar.archive #content,
+body.ast-page-builder-template.archive #content {
+    padding-top: 60px !important;
+}
+
+/* Astra often wraps content in an `.ast-container` that also has padding */
+.site-content > .ast-container,
+#content > .ast-container {
+    padding: 0 !important;
+    background: transparent !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+.ast-article-single {
+    background: #FFFFFF !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 36px !important;
+    padding: 36px 60px 60px !important;
+    margin: 44px auto 0 !important;
+    overflow: hidden !important;
+}
+
+.ast-blog-post-inner-wrapper {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* When Astra renders a wrapper card, keep the inner <article> clean */
+.ast-article-single > article {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+}
+
+/* Prevent full-width blocks from touching card edges */
+.entry-content .alignwide,
+.entry-content .alignfull,
+.entry-content .wp-block-group.alignwide,
+.entry-content .wp-block-group.alignfull {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+}
+
+/* Common "split hero" markup added as Custom HTML (display:flex in inline styles) */
+.entry-content div[style*="display: flex"] {
+    margin-top: 0 !important;
+    margin-bottom: 1.8rem !important;
+    gap: 2.5rem !important;
+}
+
+.entry-content div[style*="display: flex"] img:not(.emoji) {
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+.entry-content div[style*="display: flex"] h1 {
+    font-size: clamp(1.6rem, 2.1vw, 2.0rem) !important;
+    line-height: 1.15 !important;
+    margin-top: 0 !important;
+}
+
+.entry-content div[style*="display: flex"] p {
+    font-size: 0.98rem !important;
+}
+
+/* Lead paragraph often has inline font-size; keep it slightly larger but not huge */
+.entry-content div[style*="display: flex"] p[style*="font-size"] {
+    font-size: 1.05rem !important;
+}
+
+@media (min-width: 1200px) {
+    .site-content { max-width: 1140px !important; }
+}
+
+/* ===== Page Title / Entry Title ===== */
+.entry-title, article > h1, h1.entry-title {
+    font-size: 1.8rem;
+    color: var(--heading-dark, var(--wood-dark, #5D4E37));
+    margin-bottom: 10px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.entry-title::after, h1.entry-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-accent, #C8963E), var(--brand-light, #D4A574));
+    border-radius: 2px;
+}
+
+/* ===== Section Headings (h2) ===== */
+.entry-content h2 {
+    font-size: 1.45rem;
+    color: var(--heading-dark, var(--wood-dark, #5D4E37));
+    margin-top: 45px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--h2-border, var(--pale-green, #E8F0E4));
+    position: relative;
+}
+
+.entry-content h2::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 45px;
+    height: 2px;
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+/* ===== Sub-Headings (h3) ===== */
+.entry-content h3 {
+    font-size: 1.15rem;
+    color: var(--brand-accent, var(--medium-green, #4A7C3F));
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    padding-left: 14px;
+    border-left: 4px solid var(--gold-accent, #C8963E);
+}
+
+.entry-content h4 {
+    font-size: 1.05rem;
+    color: var(--heading-muted, var(--wood-brown, #8B7355));
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* ===== Content Paragraphs ===== */
+.entry-content p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-body, #4A4A4A);
+    margin-bottom: 1.2em;
+}
+
+/* Let all text inside dark-background sections inherit white text */
+.entry-content [style*="color: #fff"] p,
+.entry-content [style*="color:#fff"] p,
+.entry-content [style*="color: white"] p,
+.entry-content [style*="color: #fff"] h2,
+.entry-content [style*="color:#fff"] h2,
+.entry-content [style*="color: white"] h2,
+.entry-content [style*="color: #fff"] h3,
+.entry-content [style*="color:#fff"] h3,
+.entry-content [style*="color: white"] h3,
+.entry-content [style*="color: #fff"] h4,
+.entry-content [style*="color:#fff"] h4,
+.entry-content [style*="color: white"] h4,
+.entry-content [style*="color: #fff"] li,
+.entry-content [style*="color:#fff"] li,
+.entry-content [style*="color: white"] li,
+.entry-content [style*="color: #fff"] strong,
+.entry-content [style*="color:#fff"] strong,
+.entry-content [style*="color: white"] strong,
+.entry-content [style*="color: #fff"] b,
+.entry-content [style*="color:#fff"] b,
+.entry-content [style*="color: white"] b {
+    color: inherit !important;
+}
+
+/* ===== Embedded Videos (YouTube, etc.) ===== */
+
+/* WordPress 9:16 vertical video embeds (Shorts) - cap the crazy height */
+.wp-embed-aspect-9-16 .wp-block-embed__wrapper {
+    padding-bottom: 0 !important;
+    height: 500px !important;
+    max-width: 320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+.wp-embed-aspect-9-16 .wp-block-embed__wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+.wp-embed-aspect-9-16 {
+    max-width: 320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Also handle inline-style padding-bottom embeds (non-Gutenberg) */
+.entry-content div[style*="padding-bottom: 177"] {
+    padding-bottom: 0 !important;
+    height: 500px !important;
+    max-width: 320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* Standard 16:9 videos - just add rounded corners */
+.wp-embed-aspect-16-9 .wp-block-embed__wrapper,
+.entry-content iframe[src*="youtube"],
+.entry-content iframe[src*="vimeo"] {
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 768px) {
+    .wp-embed-aspect-9-16 .wp-block-embed__wrapper {
+        height: 450px !important;
+        max-width: 280px !important;
+    }
+    .wp-embed-aspect-9-16 {
+        max-width: 280px !important;
+    }
+    .entry-content div[style*="padding-bottom: 177"] {
+        height: 450px !important;
+        max-width: 280px !important;
+    }
+}
+
+/* ===== Images in Content ===== */
+.entry-content img,
+.site-content img,
+.ast-container img {
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transition: all 0.35s ease;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: 450px !important;
+    margin: 20px auto;
+    display: block;
+    cursor: pointer;
+}
+
+/* WordPress emoji images must stay inline — override the block styling above */
+.entry-content img.emoji,
+.site-content img.emoji,
+.ast-container img.emoji {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    vertical-align: -0.1em;
+    width: 1em !important;
+    height: 1em !important;
+    cursor: default !important;
+}
+
+.entry-content img:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    transform: scale(1.02);
+}
+
+.entry-content figure,
+.entry-content figure.wp-block-image,
+figure.wp-block-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+/* Aligned figures should keep their natural width for text wrapping */
+.entry-content figure.alignleft,
+.entry-content figure.alignright {
+    width: auto !important;
+    max-width: 50% !important;
+}
+
+/* Inside flex layouts (split sections), figures should fill their container */
+.entry-content div[style*="display: flex"] figure,
+.entry-content div[style*="display: flex"] figure.wp-block-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* Inside flex layouts, galleries should not use multi-column or grid — just show images naturally */
+.entry-content div[style*="display: flex"] .wp-block-gallery,
+.entry-content div[style*="display: flex"] .gallery.wp-block-gallery {
+    display: block !important;
+    columns: unset !important;
+    grid-template-columns: none !important;
+    margin: 0 !important;
+}
+
+/* Align both sides of a split layout to the same starting height */
+.entry-content div[style*="display: flex"] > div > *:first-child {
+    margin-top: 0 !important;
+}
+
+.entry-content figure img,
+.entry-content figure.wp-block-image img,
+.site-content figure img,
+.site-content figure.wp-block-image img {
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: 450px !important;
+    margin: 0 auto;
+    display: block;
+}
+
+.entry-content figcaption,
+.site-content figcaption,
+.ast-container figcaption,
+.wp-element-caption {
+    display: block;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    background: transparent !important;
+    font-size: 1rem;
+    color: var(--text-muted, #555);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* WP Block Gallery */
+.entry-content .wp-block-gallery,
+.entry-content .gallery.wp-block-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin: 25px auto !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    list-style: none !important;
+    grid-auto-rows: auto !important;
+    align-items: start;
+}
+
+.wpwriter-content-h1 .entry-header .entry-title,
+.wpwriter-content-h1 .entry-header .entry-title a {
+    display: none !important;
+}
+
+.wpwriter-content-h1 .entry-header .entry-title::after {
+    display: none !important;
+    content: none !important;
+}
+
+.wpwriter-content-h1 .entry-header {
+    display: none !important;
+}
+
+/* When entry-header is hidden, reduce internal card padding so the content H1 sits higher */
+.wpwriter-content-h1 .ast-article-single {
+    padding-top: 20px !important;
+}
+.entry-content > h1 {
+    font-size: clamp(1.6rem, 2.1vw, 2.0rem) !important;
+    line-height: 1.35;
+}
+.wpwriter-content-h1 .entry-content > h1:first-child,
+.entry-content > h1:first-child {
+    margin-top: 0 !important;
+}
+
+/* Hide empty paragraph tags that WordPress block editor leaves behind */
+.entry-content > p:empty {
+    display: none !important;
+}
+
+/* Top gap below sticky header for posts and pages */
+.single-post .site-content,
+.single-post #content {
+    padding-top: 44px !important;
+}
+.page .site-content,
+.page #content {
+    padding-top: 36px !important;
+}
+.page .ast-article-single {
+    margin-top: 10px !important;
+}
+
+.single-post .ast-article-single {
+    margin-top: 0 !important;
+}
+
+/* If the site is configured with a sidebar layout, don't reserve empty sidebar space */
+.single-post.ast-right-sidebar #secondary,
+.single-post.ast-left-sidebar #secondary,
+.single.ast-right-sidebar #secondary,
+.single.ast-left-sidebar #secondary,
+.blog.ast-right-sidebar #secondary,
+.blog.ast-left-sidebar #secondary,
+.archive.ast-right-sidebar #secondary,
+.archive.ast-left-sidebar #secondary {
+    display: none !important;
+}
+
+.single-post.ast-right-sidebar #primary,
+.single-post.ast-left-sidebar #primary,
+.single.ast-right-sidebar #primary,
+.single.ast-left-sidebar #primary,
+.blog.ast-right-sidebar #primary,
+.blog.ast-left-sidebar #primary,
+.archive.ast-right-sidebar #primary,
+.archive.ast-left-sidebar #primary {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.single-post .site-content .ast-container,
+.single .site-content .ast-container,
+.blog .site-content .ast-container,
+.archive .site-content .ast-container {
+    display: block !important;
+}
+
+/* Default desktop layout: 3 per row unless WP sets columns-* */
+@media (min-width: 922px) {
+    .entry-content .wp-block-gallery:not([class*="columns-"]),
+    .entry-content .gallery.wp-block-gallery:not([class*="columns-"]) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Respect explicit column counts when present */
+.entry-content .wp-block-gallery.columns-1 { grid-template-columns: 1fr !important; }
+.entry-content .wp-block-gallery.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.entry-content .wp-block-gallery.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.entry-content .wp-block-gallery.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.entry-content .wp-block-gallery.columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.entry-content .wp-block-gallery.columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+
+@media (max-width: 921px) {
+    .entry-content .wp-block-gallery.columns-4,
+    .entry-content .wp-block-gallery.columns-5,
+    .entry-content .wp-block-gallery.columns-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .entry-content .wp-block-gallery.columns-3,
+    .entry-content .wp-block-gallery.columns-4,
+    .entry-content .wp-block-gallery.columns-5,
+    .entry-content .wp-block-gallery.columns-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .entry-content .wp-block-gallery {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.entry-content .wp-block-gallery figure,
+.entry-content .gallery.wp-block-gallery figure {
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 10px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.entry-content .wp-block-gallery figure:hover,
+.entry-content .gallery.wp-block-gallery figure:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.13);
+}
+
+/* Show captions under each image when provided */
+.entry-content .wp-block-gallery figure figcaption,
+.entry-content .gallery.wp-block-gallery figure figcaption,
+.entry-content .wp-block-gallery figcaption,
+.entry-content .gallery.wp-block-gallery figcaption,
+.entry-content .wp-block-gallery .blocks-gallery-item__caption,
+.entry-content .gallery.wp-block-gallery .blocks-gallery-item__caption,
+.entry-content .wp-block-gallery .wp-element-caption,
+.entry-content .gallery.wp-block-gallery .wp-element-caption {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 8px 10px 10px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.4;
+    color: var(--text-muted, #555) !important;
+    text-align: center;
+}
+
+/* ===== Product Image Card Grid ===== */
+.entry-content .wpwriter-product-cards figure,
+.entry-content .wpwriter-product-cards figure.wp-block-image {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.entry-content .wpwriter-product-cards figure img,
+.entry-content .wpwriter-product-cards figure.wp-block-image img {
+    width: 100%;
+    height: 220px !important;
+    max-height: 220px !important;
+    object-fit: cover !important;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.entry-content .wpwriter-product-cards figure img:hover {
+    transform: scale(1.05);
+}
+
+.entry-content .wpwriter-product-cards figure figcaption {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .entry-content .wpwriter-product-cards {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Legacy <ul> gallery markup */
+.entry-content .wp-block-gallery li,
+.entry-content .gallery.wp-block-gallery li,
+.entry-content .wp-block-gallery .blocks-gallery-item {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry-content .wp-block-gallery img,
+.entry-content .gallery.wp-block-gallery img,
+.site-content .wp-block-gallery img,
+.site-content .gallery.wp-block-gallery img {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+    margin: 0 !important;
+    transition: transform 0.4s ease;
+}
+
+.entry-content .wp-block-gallery figure:hover img,
+.entry-content .gallery.wp-block-gallery figure:hover img {
+    transform: scale(1.04) !important;
+}
+
+/* ===== Gallery Layout Variants ===== */
+
+/* Masonry: CSS columns, natural aspect ratios */
+.entry-content .wp-block-gallery.wpwriter-masonry {
+    display: block !important;
+    columns: 3 !important;
+    column-gap: 14px !important;
+    grid-template-columns: none !important;
+}
+.entry-content .wp-block-gallery.wpwriter-masonry figure {
+    break-inside: avoid;
+    margin: 0 0 14px 0 !important;
+    display: block !important;
+}
+.entry-content .wp-block-gallery.wpwriter-masonry img {
+    height: auto !important;
+    aspect-ratio: unset !important;
+    object-fit: unset !important;
+}
+@media (max-width: 921px) {
+    .entry-content .wp-block-gallery.wpwriter-masonry { columns: 2 !important; }
+}
+@media (max-width: 600px) {
+    .entry-content .wp-block-gallery.wpwriter-masonry { columns: 1 !important; }
+}
+
+/* Grid-full: first image hero (natural ratio), rest in uniform grid */
+.entry-content .wp-block-gallery.wpwriter-grid-full > figure:first-child {
+    grid-column: 1 / -1 !important;
+}
+.entry-content .wp-block-gallery.wpwriter-grid-full > figure:first-child img {
+    height: auto !important;
+    aspect-ratio: unset !important;
+    object-fit: unset !important;
+}
+
+/* Stacked: single column, full-width images */
+.entry-content .wp-block-gallery.wpwriter-stacked {
+    grid-template-columns: 1fr !important;
+}
+.entry-content .wp-block-gallery.wpwriter-stacked figure {
+    margin: 0 0 1.5rem 0 !important;
+}
+.entry-content .wp-block-gallery.wpwriter-stacked img {
+    height: auto !important;
+    aspect-ratio: unset !important;
+    object-fit: unset !important;
+}
+
+.entry-content .aligncenter { display: block; margin: 25px auto; }
+.entry-content .alignright { float: right; margin: 8px 0 18px 22px; }
+.entry-content .alignleft { float: left; margin: 8px 22px 18px 0; }
+
+.wp-caption {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent;
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: none;
+}
+
+.wp-caption img { width: 100% !important; height: auto !important; }
+
+.wp-caption-text {
+    font-size: 0.85rem;
+    color: var(--text-muted, #7A7A7A);
+    text-align: center;
+    padding: 8px 0 2px;
+    font-style: italic;
+}
+
+/* ===== Unordered Lists (exclude forms/checkboxes) ===== */
+.entry-content ul:not(.nf-field-element ul):not(.wpcf7-list-item-label) {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 25px 0;
+}
+
+.entry-content ul:not(.nf-field-element ul) > li:not(.nf-field-element li) {
+    position: relative;
+    padding: 8px 0 8px 20px;
+    margin-bottom: 4px;
+    line-height: 1.7;
+    color: var(--text-body, #4A4A4A);
+}
+
+.entry-content ul:not(.nf-field-element ul) > li:not(.nf-field-element li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 17px;
+    width: 7px;
+    height: 7px;
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+    border-radius: 50%;
+}
+
+/* Hide dots on lists that already have emoji markers (WP converts emoji text to <img class="emoji">).
+   Also hide inside Elementor content which manages its own list styling. */
+.entry-content ul:has(img.emoji) > li::before,
+.elementor ul > li::before,
+.entry-content .elementor ul > li::before {
+    display: none !important;
+    content: none !important;
+}
+.entry-content ul:has(img.emoji) > li {
+    padding-left: 0 !important;
+}
+
+/* Remove dots from form checkbox/radio lists */
+.nf-field-element ul, .nf-field-element ul li,
+.list-checkbox-wrap ul li, .list-radio-wrap ul li,
+.list-image-wrap ul li, .wpcf7-list-item, form ul li {
+    list-style: none !important;
+    padding-right: 0 !important;
+}
+
+.nf-field-element ul li::before, .list-checkbox-wrap ul li::before,
+.list-radio-wrap ul li::before, .list-image-wrap ul li::before,
+.wpcf7-list-item::before, form ul li::before {
+    content: none !important;
+    display: none !important;
+}
+
+.entry-content ul li strong {
+    color: var(--heading-dark, var(--wood-dark, #5D4E37));
+}
+
+/* ===== Ordered Lists ===== */
+.entry-content ol {
+    padding: 0;
+    margin: 18px 0 25px 0;
+    list-style: none;
+    counter-reset: item;
+}
+
+.entry-content ol li {
+    counter-increment: item;
+    position: relative;
+    background-color: var(--bg-cream, #F9F6F0);
+    padding: 16px 18px 16px 50px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 4px solid var(--brand-accent, var(--medium-green, #4A7C3F));
+    line-height: 1.75;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.entry-content ol li::before {
+    content: counter(item);
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.entry-content ol li:hover {
+    background-color: var(--bg-pale, var(--pale-green, #E8F0E4));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.entry-content ol li:nth-child(2) { border-left-color: var(--gold-accent, #C8963E); }
+.entry-content ol li:nth-child(2)::before { background: var(--gold-accent, #C8963E); }
+.entry-content ol li:nth-child(3) { border-left-color: var(--heading-muted, var(--wood-brown, #8B7355)); }
+.entry-content ol li:nth-child(3)::before { background: var(--heading-muted, var(--wood-brown, #8B7355)); }
+.entry-content ol li:nth-child(4) { border-left-color: var(--ol-4, #6B9F5B); }
+.entry-content ol li:nth-child(4)::before { background: var(--ol-4, #6B9F5B); }
+.entry-content ol li:nth-child(5) { border-left-color: var(--ol-5, #C86E3E); }
+.entry-content ol li:nth-child(5)::before { background: var(--ol-5, #C86E3E); }
+
+/* ===== Separator / HR ===== */
+.entry-content hr, hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--brand-light, #D4A574), var(--gold-accent, #C8963E), var(--brand-light, #D4A574), transparent);
+    margin: 40px auto;
+    max-width: 250px;
+}
+
+/* ===== Blockquotes ===== */
+.entry-content blockquote {
+    background: var(--bg-cream, #F9F6F0);
+    border-left: 4px solid var(--gold-accent, #C8963E);
+    border-right: none;
+    padding: 22px 28px;
+    margin: 28px 0;
+    border-radius: 8px 0 0 8px;
+    font-style: italic;
+    color: var(--text-dark, #2C2C2C);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    position: relative;
+    overflow: visible;
+}
+
+.entry-content blockquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -15px;
+    left: 15px;
+    font-size: 5rem;
+    color: var(--gold-accent, #C8963E);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* ===== Phone Number CTA ===== */
+.entry-content a[href^="tel:"], a[href^="tel:"] {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 12px 28px !important;
+    border-radius: 50px !important;
+    display: inline-block !important;
+    font-weight: 700 !important;
+    font-size: 1.15rem !important;
+    box-shadow: 0 4px 14px rgba(45, 80, 22, 0.3) !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.entry-content a[href^="tel:"]:hover, a[href^="tel:"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 22px rgba(45, 80, 22, 0.4) !important;
+}
+
+.entry-content a[href^="tel:"]::before {
+    content: "\260E";
+    margin-left: 8px;
+    font-size: 1.1em;
+}
+
+/* Footer phone link - simple inline, no pill button */
+.site-footer a[href^="tel:"] {
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: inline !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: var(--brand-light, #D4A574) !important;
+}
+
+.site-footer a[href^="tel:"]::before { content: none !important; }
+
+.site-footer a[href^="tel:"]:hover {
+    color: #FFFFFF !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ===== Buttons - SCOPED to avoid lightbox interference ===== */
+.entry-content .wp-block-button__link,
+.ast-button,
+.entry-content input[type="submit"],
+.wpcf7-form input[type="submit"],
+form.search-form input[type="submit"] {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 13px 30px !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.entry-content .wp-block-button__link:hover,
+.ast-button:hover,
+.wpcf7-form input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+}
+
+/* ===== FOOTER ===== */
+.site-footer, .site-below-footer-wrap, .site-primary-footer-wrap, footer.site-footer {
+    background: var(--footer-gradient, linear-gradient(135deg, #2C3E50 0%, #1A252F 100%)) !important;
+    background-color: var(--brand-dark, #2C3E50) !important;
+    color: #FFFFFF !important;
+    padding: 0 !important;
+}
+
+.site-footer::before,
+footer.site-footer::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: var(--footer-accent-line, linear-gradient(90deg, var(--brand-accent, #4A7C3F), var(--gold-accent, #C8963E), var(--brand-accent, #4A7C3F)));
+}
+
+/* Center ALL footer content */
+.site-footer *,
+.site-primary-footer-wrap *,
+.site-below-footer-wrap * {
+    text-align: center;
+}
+
+.site-primary-footer-wrap .ast-builder-grid-row,
+.site-primary-footer-wrap .ast-builder-grid-row-container,
+.site-primary-footer-wrap .ast-builder-footer-grid-columns {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.site-primary-footer-wrap .ast-builder-html-element,
+.site-primary-footer-wrap .footer-widget-area {
+    text-align: center !important;
+    width: 100% !important;
+}
+
+/* Ensure ALL footer text is white on the dark background */
+.site-footer,
+.site-footer p,
+.site-footer span,
+.site-footer a,
+.site-footer li,
+.site-footer div,
+.site-footer .ast-builder-html-element,
+.site-footer .ast-builder-html-element p,
+.site-footer .ast-builder-html-element div,
+.site-footer .footer-contact,
+.site-primary-footer-wrap,
+.site-primary-footer-wrap p,
+.site-primary-footer-wrap span,
+.site-primary-footer-wrap a,
+.site-primary-footer-wrap div,
+.site-primary-footer-wrap .ast-builder-html-element,
+.site-primary-footer-wrap .ast-builder-html-element p,
+.site-primary-footer-wrap .ast-builder-html-element div {
+    color: #FFFFFF !important;
+}
+.site-footer a:hover,
+.site-primary-footer-wrap a:hover {
+    color: var(--nav-hover, #A5D6A7) !important;
+}
+
+/* Hide Astra copyright everywhere — JS injects "Built with WPWriter" at the very bottom instead */
+.ast-footer-copyright {
+    display: none !important;
+}
+
+.site-footer nav ul, .site-footer .menu {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.site-footer .menu-item a {
+    color: #FFFFFF !important;
+    font-size: 0.9rem !important;
+    border-bottom: 1px solid transparent !important;
+    transition: all 0.25s ease;
+}
+
+.site-footer .menu-item a:hover {
+    color: var(--nav-hover, #A5D6A7) !important;
+    border-bottom-color: var(--nav-hover, #A5D6A7) !important;
+}
+
+.site-footer .ast-builder-html-element, .site-below-footer-wrap .ast-builder-html-element,
+.ast-footer-copyright, .ast-footer-copyright p {
+    text-align: center !important;
+    font-size: 0.85rem !important;
+    color: #FFFFFF !important;
+}
+
+/* Footer Menu Centering */
+.site-below-footer-wrap .ast-builder-grid-row-container,
+.site-below-footer-wrap .ast-builder-footer-grid-columns,
+.site-below-footer-wrap .ast-builder-grid-row {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+
+.site-below-footer-wrap .site-footer-below-section-1,
+.site-below-footer-wrap .footer-widget-area,
+.site-below-footer-wrap .ast-builder-html-element {
+    text-align: center !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.site-below-footer-wrap .ast-builder-html-element p {
+    text-align: center !important;
+    margin: 0 auto !important;
+}
+
+.site-footer nav,
+.site-footer .ast-builder-menu,
+.site-footer .menu {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.site-footer .ast-builder-menu ul,
+.site-footer nav ul {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+.site-footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 15px 20px;
+    background: var(--footer-bg, #1a1a2e);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-footer-menu a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.site-footer-menu a:hover {
+    color: #fff;
+}
+
+.site-footer-menu .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-footer-bottom {
+    padding: 10px 20px;
+}
+
+/* ===== Footer Copyright / Credit ===== */
+.ast-footer-copyright,
+.ast-footer-copyright p {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.8rem !important;
+}
+
+.ast-footer-copyright a {
+    color: rgba(255, 255, 255, 0.5) !important;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.ast-footer-copyright a:hover {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Injected credit (JS fallback when no Astra copyright section exists) */
+.wpwriter-footer-credit {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8rem;
+    width: 100%;
+    background: #1a365d;
+}
+.wpwriter-footer-credit a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+.wpwriter-footer-credit a:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== ARCHIVE / CATEGORY TITLE BANNER ===== */
+.ast-archive-description {
+    padding: 18px 24px !important;
+    margin-bottom: 10px !important;
+}
+.ast-archive-description .ast-archive-title,
+.ast-archive-description .page-title {
+    font-size: 1.3rem !important;
+    margin: 0 !important;
+    text-align: start !important;
+}
+
+/* ===== BLOG GRID ===== */
+/* Neutralize Astra Layout 4 CSS Grid — our flex layout handles the grid.
+   Astra's ast-blog-layout-4-grid adds display:grid on .ast-row and
+   ast-grid-common-col sets grid-column on articles, overriding our flex.
+   High-specificity selectors match Astra's dynamic CSS so !important wins. */
+.ast-blog-layout-4-grid .ast-row,
+.ast-grid-3 .ast-row,
+.ast-separate-container .ast-blog-layout-4-grid .ast-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    grid-template-columns: none !important;
+}
+.ast-grid-common-col,
+.ast-blog-layout-4-grid .ast-grid-common-col,
+.ast-separate-container .ast-blog-layout-4-grid .ast-grid-common-col {
+    grid-column: unset !important;
+    width: unset !important;
+}
+
+/* Use flexbox instead of CSS Grid for reliability */
+.blog .ast-row, .archive .ast-row,
+.ast-separate-container.blog .ast-row,
+.ast-separate-container .archive .ast-row,
+.ast-separate-container .ast-blog-layout-4-grid .ast-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 28px !important;
+    padding: 16px 0;
+    margin: 0 !important;
+    justify-content: flex-start !important;
+}
+.blog .ast-row::before, .blog .ast-row::after,
+.archive .ast-row::before, .archive .ast-row::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Card sizing — high specificity to beat Astra's Layout 4 dynamic CSS
+   which uses .ast-separate-container .ast-blog-layout-4-grid .ast-article-post */
+.blog .ast-article-post, .archive .ast-article-post,
+.blog .ast-col-sm-12.ast-article-post, .archive .ast-col-sm-12.ast-article-post,
+.ast-separate-container .ast-blog-layout-4-grid .ast-article-post,
+.ast-separate-container.blog .ast-blog-layout-4-grid .ast-article-post,
+.ast-separate-container .archive .ast-blog-layout-4-grid .ast-article-post,
+.ast-separate-container.blog .ast-article-post,
+.ast-separate-container .archive .ast-article-post {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    border-top: none !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    flex: 0 0 calc((100% - 56px) / 3) !important;
+    max-width: calc((100% - 56px) / 3) !important;
+    width: calc((100% - 56px) / 3) !important;
+    box-sizing: border-box !important;
+}
+
+/* Hide empty featured image placeholder only when post genuinely has no thumbnail.
+   Do NOT hide based on remove-featured-img-padding alone — Astra adds that class
+   based on Customizer settings even when the post has a thumbnail. */
+.ast-article-post.remove-featured-img-padding:not(.has-post-thumbnail) .ast-blog-featured-section,
+.ast-article-post.remove-featured-img-padding:not(.has-post-thumbnail) .post-thumb,
+.ast-no-thumb .ast-blog-featured-section,
+.ast-no-thumb .post-thumb,
+.ast-no-thumb .post-thumb-img-content {
+    display: none !important;
+    aspect-ratio: unset !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Ensure white card interior */
+.blog .ast-article-post .ast-article-inner,
+.blog .ast-article-post .post-content,
+.archive .ast-article-post .ast-article-inner,
+.archive .ast-article-post .post-content {
+    background: #FFFFFF !important;
+}
+
+.blog .ast-article-post .ast-article-inner,
+.archive .ast-article-post .ast-article-inner {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Override Astra separate-container padding on blog cards */
+.ast-separate-container .blog .ast-article-post,
+.ast-separate-container.blog .ast-article-post,
+.ast-separate-container .archive .ast-article-post,
+.ast-separate-container.archive .ast-article-post {
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+}
+.ast-separate-container .blog .ast-article-single,
+.ast-separate-container.blog .ast-article-single,
+.ast-separate-container .archive .ast-article-single,
+.ast-separate-container.archive .ast-article-single {
+    padding: 0 !important;
+}
+
+/* Card wrapper: no padding so image goes edge-to-edge */
+.blog .ast-article-post .post-content,
+.archive .ast-article-post .post-content {
+    padding: 0 !important;
+}
+
+/* Text area below the image gets side padding */
+.blog .ast-article-post .ast-blog-post-content,
+.archive .ast-article-post .ast-blog-post-content {
+    padding: 16px 20px 20px !important;
+}
+
+/* When Astra has no .ast-blog-post-content wrapper, pad text children individually */
+.blog .ast-article-post .post-content > *:not(.ast-blog-featured-section):not(.post-thumb),
+.archive .ast-article-post .post-content > *:not(.ast-blog-featured-section):not(.post-thumb) {
+    padding-inline: 20px !important;
+}
+
+.blog .ast-article-post:hover, .archive .ast-article-post:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+.blog .ast-article-post .entry-title,
+.archive .ast-article-post .entry-title,
+.blog .ast-article-post .entry-title a,
+.archive .ast-article-post .entry-title a {
+    font-size: 1.1rem !important;
+    line-height: 1.45 !important;
+    padding-bottom: 8px !important;
+    text-align: start !important;
+}
+
+.blog .ast-article-post .entry-title::after,
+.archive .ast-article-post .entry-title::after {
+    display: none !important;
+}
+
+.blog .ast-article-post .post-thumb,
+.archive .ast-article-post .post-thumb,
+.blog .ast-article-post .post-thumb-img-content,
+.archive .ast-article-post .post-thumb-img-content {
+    aspect-ratio: 16 / 9 !important;
+    position: relative;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.blog .ast-article-post .post-thumb img,
+.archive .ast-article-post .post-thumb img,
+.blog .ast-article-post .post-thumb-img-content img,
+.archive .ast-article-post .post-thumb-img-content img {
+    transition: transform 0.4s ease;
+    object-fit: cover !important;
+    height: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+.blog .ast-article-post:hover .post-thumb img {
+    transform: scale(1.05) !important;
+}
+
+.blog .ast-excerpt-container,
+.blog .entry-content p,
+.archive .ast-excerpt-container {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* "Read More" — align to start (right for RTL, left for LTR) */
+.blog .read-more, .archive .read-more,
+.blog .ast-read-more-container, .archive .ast-read-more-container {
+    text-align: start !important;
+}
+.read-more a, .ast-read-more { font-size: 0 !important; }
+.read-more a::after, .ast-read-more::after {
+    content: "Read More \00BB";
+    font-size: 14px !important;
+    font-weight: 700;
+    color: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+.single-post .entry-title {
+    font-size: 1.7rem !important;
+}
+
+/* ===== Contact Form (CF7) ===== */
+.wpcf7-form { margin-top: 25px; }
+
+.wpcf7-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark, #2C2C2C);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="email"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="date"],
+.wpcf7-form textarea,
+.wpcf7-form select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0dbd4;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    transition: all 0.3s ease;
+    background: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="email"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="date"]:focus,
+.wpcf7-form textarea:focus {
+    outline: none;
+    border-color: var(--brand-accent, var(--medium-green, #4A7C3F));
+    box-shadow: 0 0 0 3px rgba(74, 124, 63, 0.12);
+}
+
+.wpcf7-submit,
+.wpcf7-form input[type="submit"] {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 14px 40px !important;
+    border-radius: 50px !important;
+    border: none !important;
+    cursor: pointer;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+    display: inline-block !important;
+    width: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.wpcf7-submit:hover,
+.wpcf7-form input[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4) !important;
+}
+
+.wpcf7-form .wpcf7-not-valid {
+    color: #d9534f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+article textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Generic form submit buttons */
+article form input[type="submit"],
+.entry-content form input[type="submit"],
+article form button[type="submit"],
+.entry-content form button[type="submit"] {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 14px 36px !important;
+    border-radius: 50px !important;
+    border: none !important;
+    cursor: pointer;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-top: 12px;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* ===== 404 Search Fix ===== */
+.ast-404-search .search-form input[type="submit"],
+.widget_search .search-form input[type="submit"] {
+    display: none !important;
+}
+
+.ast-404-search .search-form,
+.widget_search .search-form {
+    display: flex !important;
+    align-items: stretch !important;
+    max-width: 500px;
+    margin: 0 auto;
+    border: 2px solid #e0dbd4;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FFFFFF;
+    padding: 0 !important;
+    direction: rtl;
+}
+
+.ast-404-search .search-form label,
+.widget_search .search-form label {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-direction: row-reverse;
+}
+
+.ast-404-search .search-form .search-field,
+.widget_search .search-form .search-field {
+    border: none !important;
+    padding: 14px 20px !important;
+    font-size: 1rem !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    flex: 1;
+    width: 100% !important;
+}
+
+.ast-404-search .search-form button.search-submit,
+.widget_search .search-form button.search-submit {
+    background: transparent !important;
+    border: none !important;
+    padding: 14px 16px !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+    border-radius: 0 !important;
+}
+
+.ast-404-search .search-form button.search-submit:hover,
+.widget_search .search-form button.search-submit:hover {
+    background: rgba(74, 124, 63, 0.08) !important;
+}
+
+.ast-404-search .search-form button.search-submit svg,
+.widget_search .search-form button.search-submit svg {
+    width: 20px;
+    height: 20px;
+    fill: #999;
+    transition: fill 0.3s ease;
+}
+
+.ast-404-search .search-form button.search-submit:hover svg,
+.widget_search .search-form button.search-submit:hover svg {
+    fill: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+/* ===== Ninja Forms Styling ===== */
+.nf-form-cont { margin-top: 25px; }
+.nf-form-content { padding: 0; }
+.nf-field-container { margin-bottom: 16px; }
+
+.nf-field-label label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark, #2C2C2C);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+.nf-field-label .nf-required-label {
+    color: #d9534f;
+    font-size: 0.85rem;
+}
+
+.nf-field-element input[type="text"],
+.nf-field-element input[type="email"],
+.nf-field-element input[type="tel"],
+.nf-field-element input[type="number"],
+.nf-field-element input[type="date"],
+.nf-field-element textarea,
+.nf-field-element select,
+.ninja-forms-field {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    border: 2px solid #e0dbd4 !important;
+    border-radius: 8px !important;
+    font-size: 1rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    transition: all 0.3s ease;
+    background: #FFFFFF !important;
+    box-sizing: border-box !important;
+    color: var(--text-body, #4A4A4A) !important;
+}
+
+.nf-field-element input:focus,
+.nf-field-element textarea:focus,
+.nf-field-element select:focus,
+.ninja-forms-field:focus {
+    outline: none !important;
+    border-color: var(--brand-accent, var(--medium-green, #4A7C3F)) !important;
+    box-shadow: 0 0 0 3px rgba(74, 124, 63, 0.12) !important;
+}
+
+.nf-field-element textarea {
+    resize: vertical !important;
+    min-height: 120px !important;
+}
+
+/* Ninja Forms submit button */
+.nf-field-element input[type="submit"],
+.nf-field-element input[type="button"].ninja-forms-field.nf-element,
+.nf-field-element .ninja-forms-field[type="submit"],
+.nf-form-content input.ninja-forms-field[type="submit"],
+.nf-form-content .submit-container input {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 14px 40px !important;
+    border-radius: 50px !important;
+    border: none !important;
+    cursor: pointer;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3) !important;
+    display: inline-block !important;
+    width: auto !important;
+    margin-top: 10px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+.nf-field-element input[type="submit"]:hover,
+.nf-form-content input.ninja-forms-field[type="submit"]:hover,
+.nf-form-content .submit-container input:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4) !important;
+}
+
+.nf-error-msg, .ninja-forms-nf-error-msg { color: #d9534f; font-size: 0.85rem; margin-top: 4px; }
+.nf-error .ninja-forms-field, .nf-fail .ninja-forms-field { border-color: #d9534f !important; }
+
+.nf-response-msg {
+    background: var(--bg-pale, var(--pale-green, #E8F0E4));
+    border: 2px solid var(--brand-accent, var(--medium-green, #4A7C3F));
+    border-radius: 8px;
+    padding: 18px 22px;
+    color: var(--brand-dark, var(--primary-green, #2D5016));
+    font-weight: 600;
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* Ninja Forms checkbox/radio lists */
+.nf-field-element .list-checkbox-wrap, .nf-field-element .list-radio-wrap { padding: 0; }
+.nf-field-element .list-checkbox-wrap ul, .nf-field-element .list-radio-wrap ul { list-style: none; padding: 0; margin: 0; }
+
+.nf-field-element .list-checkbox-wrap li,
+.nf-field-element .list-radio-wrap li {
+    padding: 6px 0;
+    font-size: 0.95rem;
+    color: var(--text-body, #4A4A4A);
+}
+
+.nf-field-element .list-checkbox-wrap li label,
+.nf-field-element .list-radio-wrap li label {
+    font-weight: 400;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Form section title on product pages */
+.entry-content .nf-form-title h3,
+.nf-form-title h3 {
+    font-size: 1.25rem !important;
+    color: var(--heading-dark, var(--wood-dark, #5D4E37)) !important;
+    border-left: 4px solid var(--gold-accent, #C8963E) !important;
+    padding-left: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+/* ===== Tables (Specs, Features) ===== */
+.entry-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 25px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(139, 115, 85, 0.12);
+}
+
+.entry-content table thead th,
+.entry-content table th {
+    background: linear-gradient(135deg, var(--brand-accent, var(--medium-green, #4A7C3F)) 0%, var(--brand-dark, var(--primary-green, #2D5016)) 100%);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: right;
+    border: none;
+}
+
+.entry-content table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #f0ebe4;
+    font-size: 0.95rem;
+    color: var(--text-body, #4A4A4A);
+    text-align: right;
+}
+
+.entry-content table tbody tr:last-child td { border-bottom: none; }
+.entry-content table tbody tr:nth-child(even) { background-color: var(--bg-cream, #F9F6F0); }
+.entry-content table tbody tr:nth-child(odd) { background-color: #FFFFFF; }
+.entry-content table tbody tr:hover { background-color: var(--bg-pale, var(--pale-green, #E8F0E4)); }
+
+/* ===== Product Page Gallery Images (WordPress shortcode gallery) ===== */
+.entry-content .gallery:not(.wp-block-gallery) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.entry-content .gallery-item {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.entry-content .gallery-item img {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    max-height: none !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hide duplicate category in blog meta (already shown above title) */
+.blog .ast-article-post .entry-meta .cat-links,
+.archive .ast-article-post .entry-meta .cat-links {
+    display: none !important;
+}
+
+/* ===== Blog Post Metadata ===== */
+.blog .ast-article-post .entry-meta,
+.archive .ast-article-post .entry-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted, #7A7A7A);
+    padding: 8px 0;
+    margin: 0;
+    text-align: start;
+}
+
+.blog .ast-article-post .entry-meta a,
+.archive .ast-article-post .entry-meta a {
+    color: var(--brand-accent, var(--medium-green, #4A7C3F));
+    font-weight: 500;
+}
+
+.blog .ast-article-post .ast-blog-post-content,
+.archive .ast-article-post .ast-blog-post-content {
+    padding: 14px 18px;
+}
+
+/* Blog category tags — compact pill layout (covers both .cat-links and Astra Layout 4 .ast-taxonomy-container) */
+.blog .cat-links, .archive .cat-links,
+.blog .ast-taxonomy-container, .archive .ast-taxonomy-container,
+.ast-blog-layout-4-grid .ast-taxonomy-container {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    font-size: 0;  /* hide comma text nodes between <a> tags */
+    margin: 8px 0 6px;
+}
+.blog .cat-links a, .archive .cat-links a,
+.blog .ast-taxonomy-container a, .archive .ast-taxonomy-container a,
+.ast-blog-layout-4-grid .ast-taxonomy-container a {
+    background: var(--bg-pale, var(--pale-green, #E8F0E4));
+    color: var(--brand-dark, var(--primary-green, #2D5016));
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+/* Blog post date */
+.blog .ast-article-post .posted-on,
+.archive .ast-article-post .posted-on {
+    color: var(--text-muted, #7A7A7A);
+    font-size: 0.8rem;
+}
+
+/* Hide Astra "/" text-node separators — zero out parent, restore on children */
+.blog .ast-article-post .entry-meta,
+.archive .ast-article-post .entry-meta {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    align-items: center;
+    font-size: 0 !important;
+}
+.blog .ast-article-post .entry-meta > *,
+.archive .ast-article-post .entry-meta > * {
+    font-size: 0.8rem !important;
+}
+/* Single separator between author and date */
+.blog .ast-article-post .entry-meta .posted-by::after,
+.archive .ast-article-post .entry-meta .posted-by::after {
+    content: "/";
+    color: var(--text-muted, #7A7A7A);
+    padding: 0 6px;
+}
+
+/* Blog card read more */
+.blog .ast-article-post .read-more,
+.archive .ast-article-post .read-more {
+    padding: 0 18px 16px;
+}
+
+/* Blog pagination */
+.ast-pagination, .nav-links,
+.ast-pagination .nav-links {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 30px 0;
+}
+
+.ast-pagination .page-numbers,
+.nav-links .page-numbers {
+    background: #FFFFFF;
+    color: var(--text-body, #4A4A4A);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(139, 115, 85, 0.12);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+}
+
+.ast-pagination .page-numbers.current,
+.nav-links .page-numbers.current {
+    background: var(--brand-accent, var(--medium-green, #4A7C3F));
+    color: #FFFFFF;
+    border-color: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+.ast-pagination .page-numbers:hover,
+.nav-links .page-numbers:hover {
+    border-color: var(--brand-accent, var(--medium-green, #4A7C3F));
+    color: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+/* Hebrew pagination labels (override English "Next"/"Previous" from Astra) */
+.ast-pagination .next,
+.nav-links .next,
+.ast-pagination .prev,
+.nav-links .prev {
+    font-size: 0 !important;
+    text-decoration: none !important;
+    line-height: 0 !important;
+    padding: 8px 18px !important;
+}
+
+/* Hide Astra's arrow spans inside next/prev */
+.ast-pagination .next *,
+.nav-links .next *,
+.ast-pagination .prev *,
+.nav-links .prev * {
+    display: none !important;
+}
+
+.ast-pagination .next::after,
+.nav-links .next::after {
+    content: "Next  \00BB";
+    font-size: 1rem !important;
+    line-height: normal !important;
+}
+
+.ast-pagination .prev::after,
+.nav-links .prev::after {
+    content: "\00AB  Previous";
+    font-size: 1rem !important;
+    line-height: normal !important;
+}
+
+/* ===== Single Post Metadata ===== */
+.single-post .entry-meta {
+    color: var(--text-muted, #7A7A7A);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(139, 115, 85, 0.12);
+}
+
+.single-post .entry-meta a { color: var(--brand-accent, var(--medium-green, #4A7C3F)); font-weight: 500; }
+
+.single-post .cat-links a {
+    background: var(--bg-pale, var(--pale-green, #E8F0E4));
+    color: var(--brand-dark, var(--primary-green, #2D5016));
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Post navigation */
+.post-navigation {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid var(--bg-pale, var(--pale-green, #E8F0E4));
+}
+
+.post-navigation .nav-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.post-navigation .nav-previous a,
+.post-navigation .nav-next a {
+    display: block;
+    padding: 14px 18px;
+    background: var(--bg-cream, #F9F6F0);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(139, 115, 85, 0.12);
+    transition: all 0.25s ease;
+}
+
+.post-navigation .nav-previous a:hover,
+.post-navigation .nav-next a:hover {
+    background: var(--bg-pale, var(--pale-green, #E8F0E4));
+    border-color: var(--brand-accent, var(--medium-green, #4A7C3F));
+}
+
+/* ===== Contact Page Info Section ===== */
+.entry-content a[href^="mailto:"] {
+    color: var(--brand-accent, var(--medium-green, #4A7C3F));
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.entry-content a[href^="mailto:"]:hover {
+    color: var(--gold-accent, #C8963E);
+}
+
+/* ===== Comments Section ===== */
+.comments-area {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid var(--bg-pale, var(--pale-green, #E8F0E4));
+}
+
+.comments-area .comments-title {
+    font-size: 1.3rem;
+    color: var(--heading-dark, var(--wood-dark, #5D4E37));
+    margin-bottom: 20px;
+}
+
+.comment-body {
+    background: var(--bg-cream, #F9F6F0);
+    border-left: 4px solid var(--brand-light, #D4A574);
+    border-right: none;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.comment-author { font-weight: 700; color: var(--heading-dark, var(--wood-dark, #5D4E37)); }
+.comment-metadata { color: var(--text-muted, #7A7A7A); font-size: 0.8rem; }
+.comment-respond { margin-top: 25px; }
+
+/* ===== Scroll To Top ===== */
+.ast-scroll-top-icon, #scroll-to-top {
+    background: var(--header-gradient) !important;
+    color: #FFFFFF !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.4) !important;
+    transition: all 0.3s ease;
+}
+
+.ast-scroll-top-icon:hover, #scroll-to-top:hover {
+    transform: translateY(-5px) scale(1.1) !important;
+    box-shadow: 0 6px 20px rgba(45, 80, 22, 0.5) !important;
+}
+
+/* ===== Focus States for Accessibility ===== */
+a:focus, button:focus, input:focus {
+    outline: 2px solid var(--brand-accent, var(--medium-green, #4A7C3F));
+    outline-offset: 2px;
+}
+
+/* ===== MOBILE HEADER & MENU ===== */
+/* The desktop rule above forces white text on all menu links. Astra's mobile
+   off-canvas menu has a near-white default background, which makes white text
+   unreadable. Give the mobile dropdown the same dark gradient as the header. */
+@media (max-width: 921px) {
+    .ast-header-break-point .main-header-menu,
+    .ast-header-break-point .main-navigation,
+    .ast-header-break-point .main-header-bar-navigation {
+        background: var(--header-gradient, linear-gradient(135deg, #2C3E50 0%, #1A252F 100%)) !important;
+        background-color: var(--brand-dark, #2C3E50) !important;
+    }
+
+    .ast-header-break-point .main-header-menu .menu-item,
+    .ast-header-break-point .main-navigation .menu-item {
+        background: transparent !important;
+    }
+
+    .ast-header-break-point .main-header-menu .menu-link,
+    .ast-header-break-point .main-header-menu > .menu-item > a,
+    .ast-header-break-point .main-navigation .menu-item a {
+        color: #FFFFFF !important;
+        padding: 14px 20px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 0 !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .ast-header-break-point .main-header-menu .sub-menu {
+        background-color: rgba(0, 0, 0, 0.18) !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+    }
+
+    .ast-header-break-point .main-header-menu .sub-menu .menu-link {
+        padding-left: 36px !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* Hamburger / close icon stays readable on the dark header */
+    .ast-header-break-point .ast-menu-toggle,
+    .ast-header-break-point .menu-toggle,
+    .ast-mobile-menu-buttons-minimal,
+    .ast-button-wrap .ast-mobile-menu-buttons-minimal {
+        color: #FFFFFF !important;
+    }
+
+    /* Long site titles should truncate instead of wrapping to 4+ lines.
+       Constraining the parent grid column is required — without min-width:0
+       on the branding section, a nowrap title overflows its cell and in RTL
+       pushes the hamburger button off-screen to the left. */
+    .ast-header-break-point .ast-mobile-header-wrap .ast-builder-grid-row,
+    .ast-header-break-point #ast-mobile-header .ast-builder-grid-row {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .ast-header-break-point .ast-mobile-header-wrap .site-header-primary-section-left,
+    .ast-header-break-point #ast-mobile-header .site-header-primary-section-left,
+    .ast-header-break-point .ast-mobile-header-wrap .ast-builder-layout-element,
+    .ast-header-break-point .ast-mobile-header-wrap .site-branding,
+    .ast-header-break-point .ast-mobile-header-wrap .ast-site-identity,
+    .ast-header-break-point .ast-mobile-header-wrap .ast-site-title-wrap {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .ast-header-break-point .site-title,
+    .ast-header-break-point .ast-site-identity .site-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+    .ast-header-break-point .site-title a {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Footer horizontal menu: prevent labels from wrapping per-character.
+       The header .menu-item a rule above forces padding: 4px 14px, which on
+       narrow mobile footers leaves too little width for text — Hebrew chars
+       end up each on their own line. Keep items whole, wrap the row instead. */
+    .site-footer nav ul,
+    .site-footer .menu,
+    .ast-builder-footer-grid-columns nav ul,
+    .astra-footer-horizontal-menu {
+        flex-wrap: wrap !important;
+    }
+    .site-footer .menu-item .menu-link,
+    .site-footer .menu-item a,
+    .astra-footer-horizontal-menu a,
+    .astra-footer-horizontal-menu .menu-link {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        overflow-wrap: normal !important;
+        padding: 4px 8px !important;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 921px) {
+    .blog .ast-article-post, .archive .ast-article-post, .blog .ast-col-sm-12.ast-article-post, .archive .ast-col-sm-12.ast-article-post,
+    .ast-separate-container .ast-blog-layout-4-grid .ast-article-post,
+    .ast-separate-container.blog .ast-article-post, .ast-separate-container .archive .ast-article-post { flex: 0 0 calc((100% - 28px) / 2) !important; max-width: calc((100% - 28px) / 2) !important; width: calc((100% - 28px) / 2) !important; }
+    .ast-primary-header-bar, .ast-builder-header-row { min-height: auto !important; padding: 8px 10px !important; }
+    .site-title, .site-title a { font-size: 1.2rem !important; }
+    .custom-logo-link img { max-height: 50px !important; }
+}
+
+@media (max-width: 768px) {
+    .blog .ast-article-post, .archive .ast-article-post, .blog .ast-col-sm-12.ast-article-post, .archive .ast-col-sm-12.ast-article-post,
+    .ast-separate-container .ast-blog-layout-4-grid .ast-article-post,
+    .ast-separate-container.blog .ast-article-post, .ast-separate-container .archive .ast-article-post { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; }
+    .blog .ast-row, .archive .ast-row, .ast-separate-container .ast-blog-layout-4-grid .ast-row { gap: 18px !important; }
+    .site-content { max-width: 100% !important; padding: 22px 12px 48px !important; }
+
+    .ast-article-single {
+        padding: 26px 20px 34px !important;
+        border-radius: 18px !important;
+        margin-top: 18px !important;
+    }
+
+    .entry-title, article > h1, h1.entry-title {
+        font-size: 1.35rem !important;
+        padding-bottom: 12px;
+    }
+
+    .single-post .entry-title { font-size: 1.3rem !important; }
+    .entry-content h2 { font-size: 1.2rem; margin-top: 30px; }
+    .entry-content h3 { font-size: 1.05rem; }
+
+    .entry-content a[href^="tel:"] {
+        font-size: 1rem !important;
+        display: block !important;
+        text-align: center !important;
+        padding: 12px 20px !important;
+    }
+
+    .entry-content ol li { padding: 14px 42px 14px 12px; font-size: 0.9rem; }
+
+    /* Ensure ALL form submit buttons are visible on mobile */
+    .wpcf7-submit,
+    .wpcf7-form input[type="submit"],
+    article form input[type="submit"],
+    .entry-content form input[type="submit"],
+    article form button[type="submit"],
+    .entry-content form button[type="submit"],
+    article input[type="submit"],
+    form input[type="submit"] {
+        display: block !important;
+        width: 100% !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding: 16px 20px !important;
+        margin: 20px 0 30px 0 !important;
+        font-size: 1.05rem !important;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+    }
+
+    .nf-field-element input[type="submit"],
+    .nf-form-content input.ninja-forms-field[type="submit"],
+    .nf-form-content .submit-container input {
+        display: block !important;
+        width: 100% !important;
+        padding: 16px 20px !important;
+        margin: 20px 0 30px 0 !important;
+    }
+
+    article form, .entry-content form, .wpcf7-form, .nf-form-cont { overflow: visible !important; }
+
+    article form input, article form textarea, article form select,
+    .wpcf7-form input, .wpcf7-form textarea, .wpcf7-form select {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .site-footer-menu,
+    .site-footer [class*="nav-menu"] {
+        gap: 12px;
+        padding: 10px 15px;
+    }
+
+    .site-footer-menu .menu {
+        gap: 12px;
+    }
+
+    .blog .ast-article-post .entry-title,
+    .archive .ast-article-post .entry-title,
+    .blog .ast-article-post .entry-title a,
+    .archive .ast-article-post .entry-title a {
+        font-size: 1rem !important;
+    }
+
+    .entry-content img { max-width: 100% !important; height: auto !important; border-radius: 8px !important; }
+
+    .entry-content figure,
+    .entry-content figure.wp-block-image,
+    .entry-content .wp-block-gallery,
+    .entry-content .gallery.wp-block-gallery,
+    .entry-content .wp-block-gallery figure {
+        max-width: 100% !important;
+        margin: 15px 0 !important;
+    }
+
+    .entry-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .entry-content .gallery:not(.wp-block-gallery) { grid-template-columns: 1fr; gap: 12px; }
+    .post-navigation .nav-links { flex-direction: column; }
+
+    /* AI-generated two-column flex layouts commonly use inline
+       `flex: 1; min-width: 300px` which forces horizontal overflow on
+       mobile viewports narrower than 300px. Force them to stack. */
+    .entry-content [style*="min-width: 300px"],
+    .entry-content [style*="min-width:300px"],
+    .entry-content [style*="min-width: 280px"],
+    .entry-content [style*="min-width:280px"],
+    .entry-content [style*="min-width: 260px"],
+    .entry-content [style*="min-width:260px"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        flex-basis: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ast-article-single { padding: 18px 14px 26px !important; }
+    .entry-content img { border-radius: 8px !important; max-width: 100% !important; }
+    .entry-title, article > h1, h1.entry-title { font-size: 1.2rem !important; }
+
+    input[type="submit"], button[type="submit"] {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        min-height: 48px !important;
+        margin-bottom: 30px !important;
+    }
+
+    /* AI-generated section blocks often have inline `padding: 3rem 2rem`
+       or `padding: 2.5rem 2rem` — at ~220px viewport that leaves only
+       ~110px of usable content width. Tighten side padding on phones.
+       Selectors are attribute-only (no `.entry-content` prefix) so they
+       also catch gallery wrappers in .homepage-content or #primary. */
+    [style*="padding: 3rem"],
+    [style*="padding:3rem"],
+    [style*="padding: 2.5rem"],
+    [style*="padding:2.5rem"],
+    [style*="padding: 2rem"],
+    [style*="padding:2rem"] {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Safety net: AI sometimes generates full-bleed sections with negative
+       side margins (e.g. `margin: 3rem -24px`) which can cause an 8-16px
+       horizontal scroll on phones. Clip inside the main content wrapper. */
+    .entry-content,
+    .homepage-content,
+    .site-content {
+        overflow-x: clip;
+    }
+}
+
+/* ========== HOMEPAGE (front-page.php) ========== */
+
+/* Override Astra container width variables on homepage */
+body.home {
+    --ast-normal-container-width: 100%;
+    --wp--custom--ast-container-width: 100%;
+    --wp--custom--ast-content-width-size: 100%;
+}
+
+/* Remove outer container constraints on homepage */
+.home .site-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.home .site-content .ast-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+/* Remove Astra's default margin-top on homepage content area */
+.home #primary,
+.home .content-area {
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* Strip card styling on homepage — content goes full-width like Astra default */
+.home .ast-article-single {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Homepage content — constrain width + side padding for readability */
+.home #primary,
+.home .entry-content,
+.home .content-area {
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    box-sizing: border-box !important;
+}
+@media (max-width: 768px) {
+    .home #primary,
+    .home .entry-content,
+    .home .content-area {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+@media (max-width: 480px) {
+    .home #primary,
+    .home .entry-content,
+    .home .content-area {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
+
+/* Override .page .site-content padding on homepage */
+.home.page .site-content,
+.home.page #content {
+    padding-top: 0 !important;
+}
+
+/* Fix H1 hidden behind header when admin bar is present */
+body.admin-bar.home .site-content,
+body.admin-bar.home #content {
+    margin-top: 32px !important;
+}
+@media screen and (max-width: 782px) {
+    body.admin-bar.home .site-content,
+    body.admin-bar.home #content {
+        margin-top: 46px !important;
+    }
+}
+
+/* Hide wpautop empty <p>/<br> at the very top of homepage content */
+.homepage-content > p:first-child:empty,
+.homepage-content > br:first-child {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+}
+
+/* Homepage content wrapper — full width, bottom spacing only */
+.homepage-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-bottom: 3rem !important;
+}
+
+/* Remove decorative heading lines on homepage — they clutter card layouts */
+.homepage-content h2::before,
+.homepage-content h2::after {
+    display: none !important;
+}
+.homepage-content h3 {
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+/* Full-width homepage sections (dark CTA, lead magnet, etc.) */
+.homepage-content > div[style*="background"] {
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    padding-left: calc(50vw - 50% + 2rem) !important;
+    padding-right: calc(50vw - 50% + 2rem) !important;
+}
+
+/* Homepage images — no card shadow/radius override */
+.homepage-content img {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Grid card links — stretch to equal row height */
+.homepage-content div[style*="display: grid"] > a {
+    display: flex;
+}
+.homepage-content div[style*="display: grid"] > a > div {
+    flex: 1;
+}
+
+/* Kill empty <p> and <br> tags WordPress injects (wpautop) inside layouts */
+.homepage-content div[style*="display: grid"] > p,
+.homepage-content div[style*="display: flex"] > p,
+.homepage-content div[style*="display: grid"] > br,
+.homepage-content div[style*="display: flex"] > br {
+    display: none !important;
+}
+
+/* Grid cards on homepage */
+.homepage-content div[style*="display: grid"] > a > div,
+.homepage-content div[style*="display: grid"] > div:not([style*="background"]) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.homepage-content div[style*="display: grid"] > a > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* Mobile responsive — homepage */
+@media (max-width: 768px) {
+    .homepage-content {
+        padding: 0 1rem 2rem;
+    }
+    .homepage-content div[style*="display: flex"] {
+        flex-direction: column !important;
+    }
+    .homepage-content div[style*="display: grid"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ========================================
+   HOMEPAGE COMPONENT SYSTEM (.hp-* classes)
+   Shared layout/structure for all satellite sites.
+   Colors come from each site's CSS variables.
+   Fonts are set per-site in colors.css.
+   ======================================== */
+
+/* --- Kill wpautop artifacts inside class-based flex/grid layouts --- */
+.homepage-content .hp-hero > p,
+.homepage-content .hp-hero > br,
+.homepage-content .hp-cat-strip > p,
+.homepage-content .hp-cat-strip > br,
+.homepage-content .hp-topics-grid > p,
+.homepage-content .hp-topics-grid > br,
+.homepage-content .hp-reads-grid > p,
+.homepage-content .hp-reads-grid > br,
+.homepage-content .hp-reads-list > p,
+.homepage-content .hp-reads-list > br,
+.homepage-content .hp-trust-strip > p,
+.homepage-content .hp-trust-strip > br,
+.homepage-content .hp-wpwriter-cta > p,
+.homepage-content .hp-wpwriter-cta > br,
+.homepage-content .hp-featured-read > p:empty,
+.homepage-content .hp-featured-read > br {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+}
+
+/* --- Entrance animations --- */
+@keyframes hp-fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.homepage-content .hp-section {
+    animation: hp-fadeUp 0.6s ease-out both;
+}
+.homepage-content .hp-section:nth-child(2)  { animation-delay: 0.08s; }
+.homepage-content .hp-section:nth-child(3)  { animation-delay: 0.16s; }
+.homepage-content .hp-section:nth-child(4)  { animation-delay: 0.24s; }
+.homepage-content .hp-section:nth-child(5)  { animation-delay: 0.32s; }
+.homepage-content .hp-section:nth-child(6)  { animation-delay: 0.40s; }
+.homepage-content .hp-section:nth-child(7)  { animation-delay: 0.48s; }
+.homepage-content .hp-section:nth-child(8)  { animation-delay: 0.56s; }
+.homepage-content .hp-section:nth-child(9)  { animation-delay: 0.64s; }
+.homepage-content .hp-section:nth-child(10) { animation-delay: 0.72s; }
+
+/* --- Hero --- */
+.homepage-content .hp-hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin: 4rem 0 5rem;
+}
+.homepage-content .hp-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+}
+.homepage-content .hp-hero .hp-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted, #555);
+    margin-bottom: 2rem;
+}
+.homepage-content .hp-hero-img {
+    border-radius: 16px 4px 16px 4px;
+    box-shadow: 12px 12px 0 var(--ast-global-color-5, #D1FAE5);
+    width: 100%;
+}
+
+/* --- Buttons --- */
+.homepage-content .hp-btn-primary {
+    display: inline-block;
+    background: var(--brand-accent, #3498DB);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.homepage-content .hp-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    color: #fff;
+}
+.homepage-content .hp-btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--brand-accent, #3498DB);
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--brand-accent, #3498DB);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s;
+}
+.homepage-content .hp-btn-ghost:hover {
+    background: var(--brand-accent, #3498DB);
+    color: #fff;
+}
+
+/* --- Callout quote --- */
+.homepage-content .hp-callout {
+    border-left: 5px solid var(--brand-accent, #3498DB);
+    background: var(--bg-pale, #E8EEF2);
+    padding: 1.5rem 2rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--heading-dark, #2C3E50);
+    margin: 2rem 0 0;
+}
+
+/* --- What We Cover: staggered grid --- */
+.homepage-content .hp-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+.homepage-content .hp-topic-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 2.5rem 2rem 2rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.homepage-content .hp-topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand-accent, #3498DB);
+}
+.homepage-content .hp-topic-num {
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    font-weight: 800;
+    font-size: 5rem;
+    color: var(--brand-accent, #3498DB);
+    opacity: 0.07;
+    line-height: 1;
+    pointer-events: none;
+}
+.homepage-content .hp-topic-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- WPWriter CTA (full-bleed dark) --- */
+.homepage-content .hp-wpwriter-cta {
+    background: var(--header-gradient, linear-gradient(135deg, #2C3E50 0%, #1A252F 100%));
+    color: #fff;
+    padding: 4rem 3rem;
+    border-radius: 0;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    padding-left: calc(50vw - 50% + 3rem);
+    padding-right: calc(50vw - 50% + 3rem);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.homepage-content .hp-wpwriter-cta h2 {
+    color: #fff;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 0 0 1rem;
+}
+.homepage-content .hp-wpwriter-cta p {
+    color: #94A3B8;
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+}
+
+/* --- Categories: horizontal scroll strip --- */
+.homepage-content .hp-cat-strip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.homepage-content .hp-cat-strip::-webkit-scrollbar { height: 4px; }
+.homepage-content .hp-cat-strip::-webkit-scrollbar-thumb {
+    background: var(--ast-global-color-5, #AED6F1);
+    border-radius: 4px;
+}
+.homepage-content .hp-cat-card {
+    flex: 0 0 180px;
+    scroll-snap-align: start;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.homepage-content .hp-cat-card:hover {
+    border-color: var(--brand-accent, #3498DB);
+    transform: translateY(-3px);
+    color: inherit;
+}
+.homepage-content .hp-cat-card h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0 0.3rem;
+}
+.homepage-content .hp-cat-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted, #7F8C8D);
+}
+
+/* --- Popular Reads: 1 featured + list --- */
+.homepage-content .hp-reads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+.homepage-content .hp-featured-read {
+    background: var(--brand-dark, #2C3E50);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+}
+.homepage-content .hp-featured-read-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.35;
+}
+.homepage-content .hp-featured-read > *:not(img) {
+    position: relative;
+    z-index: 1;
+}
+.homepage-content .hp-featured-read h3 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem;
+}
+.homepage-content .hp-featured-read p {
+    color: #94A3B8;
+    margin: 0 0 1.5rem;
+}
+.homepage-content .hp-featured-read a {
+    color: var(--brand-light, #5DADE2);
+}
+.homepage-content .hp-reads-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.homepage-content .hp-read-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #E5E7EB;
+    text-decoration: none;
+    color: var(--text-body, #34495E);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+.homepage-content .hp-read-item:hover {
+    color: var(--brand-accent, #3498DB);
+}
+.homepage-content .hp-read-item:last-child { border-bottom: none; }
+.homepage-content .hp-read-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* --- Trust signals: horizontal strip --- */
+.homepage-content .hp-trust-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    padding: 1.5rem 0;
+}
+.homepage-content .hp-trust-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 1.5rem;
+    border-right: 1px solid #E5E7EB;
+}
+.homepage-content .hp-trust-item:last-child { border-right: none; }
+.homepage-content .hp-trust-item strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+.homepage-content .hp-trust-item span {
+    font-size: 0.85rem;
+    color: var(--text-muted, #7F8C8D);
+}
+
+/* --- Final CTA (lighter treatment) --- */
+.homepage-content .hp-final-cta {
+    text-align: center;
+    padding: 3rem 2rem;
+    border: 2px solid var(--ast-global-color-5, #AED6F1);
+    border-radius: 16px;
+    background: var(--bg-cream, #F0F4F8);
+}
+.homepage-content .hp-final-cta h2 {
+    font-size: 1.8rem;
+    margin: 0 0 0.75rem;
+}
+.homepage-content .hp-final-cta p {
+    color: var(--text-muted, #555);
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+}
+
+/* --- Homepage components: mobile responsive --- */
+@media (max-width: 768px) {
+    .homepage-content .hp-hero {
+        grid-template-columns: 1fr;
+        margin: 2rem 0 3rem;
+    }
+    .homepage-content .hp-hero-img {
+        box-shadow: 8px 8px 0 var(--ast-global-color-5, #AED6F1);
+    }
+    .homepage-content .hp-topics-grid {
+        grid-template-columns: 1fr;
+    }
+    .homepage-content .hp-wpwriter-cta {
+        grid-template-columns: 1fr;
+        padding: 2.5rem 1.5rem;
+        padding-left: calc(50vw - 50% + 1.5rem);
+        padding-right: calc(50vw - 50% + 1.5rem);
+        text-align: center;
+    }
+    .homepage-content .hp-cat-strip {
+        flex-wrap: wrap;
+    }
+    .homepage-content .hp-cat-card {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 140px;
+    }
+    .homepage-content .hp-reads-grid {
+        grid-template-columns: 1fr;
+    }
+    .homepage-content .hp-trust-strip {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .homepage-content .hp-trust-item {
+        border-right: none;
+        border-bottom: 1px solid #E5E7EB;
+        padding: 0.75rem 0;
+        text-align: left;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }
+    .homepage-content .hp-trust-item:last-child { border-bottom: none; }
+}
+
+/* Mobile: keep small icon images (SVGs and files under /icons/ paths) from
+   becoming huge. Earlier this rule also matched `*icon*`, `*check*`, `*tick*`
+   anywhere in the URL — but that catches domains like bestaicontentwriter.com
+   (substring "aicon") and shrinks every image on the site to 44px. */
+@media (max-width: 600px) {
+    .entry-content img[src$=".svg"]:not(.emoji),
+    .entry-content img[src*=".svg?"]:not(.emoji),
+    .entry-content img[src*="/icons/"]:not(.emoji) {
+        width: min(44px, 11vw) !important;
+        max-width: min(44px, 11vw) !important;
+        height: auto !important;
+        margin: 4px auto !important;
+        display: inline-block !important;
+    }
+}
+
+/* ─── WP360 Product Spin Viewer ──────────────────────────────────── */
+.wp360-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.wp360-canvas {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+    background: #fff;
+}
+.wp360-dragging .wp360-canvas { cursor: grabbing; }
+.wp360-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+.wp360-loader { font-size: 1.25rem; font-weight: 600; color: #6c757d; z-index: 2; }
+.wp360-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0,0,0,0.04);
+    border-top: 1px solid rgba(0,0,0,0.06);
+}
+.wp360-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border: none; border-radius: 50%;
+    background: var(--brand-accent, #3498DB);
+    color: #fff; cursor: pointer;
+    transition: background 0.2s;
+    padding: 0; flex-shrink: 0;
+}
+.wp360-btn:hover { background: var(--brand-dark, #2C3E50); }
+.wp360-btn svg { fill: currentColor; }
+.wp360-hint { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; color: #999; }
+.wp360-hint svg { fill: currentColor; }
+.wp360-counter { margin-inline-start: auto; font-size: 0.75rem; color: #999; font-variant-numeric: tabular-nums; }
+.wp360-dragging .wp360-hint,
+.wp360-container:not(.wp360-ready) .wp360-controls { display: none; }
+@media (max-width: 600px) {
+    .wp360-container { max-width: 100%; margin: 1rem auto; border-radius: 8px; }
+    .wp360-controls { padding: 0.4rem 0.75rem; }
+    .wp360-hint { display: none; }
+}
+
+/* ==========================================================================
+   ASTRA WRAPPER NORMALIZATION
+   --------------------------------------------------------------------------
+   Astra wraps article content in container divs (.ast-separate-container,
+   .ast-plain-container, .ast-page-builder-template) that paint their own
+   background, which blocks any body-level background color from showing
+   through. Make these wrappers transparent so `body { background: X }`
+   works as users expect. Individual article cards still get their own
+   background where needed.
+   ========================================================================== */
+
+.ast-separate-container,
+.ast-separate-container .site-content,
+.ast-plain-container,
+.ast-page-builder-template {
+    background-color: inherit;
+}
+
+
+/* ==========================================================================
+   RTL / HEBREW OVERRIDES
+   --------------------------------------------------------------------------
+   Flip LTR-biased defaults (list padding, ::before markers, h3 accent,
+   inline callout border-left) for Hebrew/RTL sites. All rules gated on
+   dir="rtl" so LTR sites are unaffected.
+   ========================================================================== */
+
+html[dir="rtl"] .entry-content,
+body[dir="rtl"] .entry-content,
+.rtl .entry-content {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .entry-content p,
+html[dir="rtl"] .entry-content div > p,
+body[dir="rtl"] .entry-content p,
+body[dir="rtl"] .entry-content div > p,
+.rtl .entry-content p,
+.rtl .entry-content div > p {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .entry-content ul,
+html[dir="rtl"] .entry-content ol,
+body[dir="rtl"] .entry-content ul,
+body[dir="rtl"] .entry-content ol,
+.rtl .entry-content ul,
+.rtl .entry-content ol {
+    padding-right: 20px !important;
+    padding-left: 0 !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    list-style-position: outside;
+}
+
+html[dir="rtl"] .entry-content ul > li,
+html[dir="rtl"] .entry-content ol > li,
+body[dir="rtl"] .entry-content ul > li,
+body[dir="rtl"] .entry-content ol > li,
+.rtl .entry-content ul > li,
+.rtl .entry-content ol > li {
+    padding-left: 0 !important;
+    padding-right: 20px !important;
+    text-align: right !important;
+}
+
+html[dir="rtl"] .entry-content ul > li::before,
+html[dir="rtl"] .entry-content ol > li::before,
+body[dir="rtl"] .entry-content ul > li::before,
+body[dir="rtl"] .entry-content ol > li::before,
+.rtl .entry-content ul > li::before,
+.rtl .entry-content ol > li::before {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* Ordered list counter badge clearance — <ol> items render an absolutely
+   positioned ::before counter badge that needs more room than the bullet
+   markers on <ul>. Raise padding-right specifically for ol items. */
+html[dir="rtl"] .entry-content ol > li,
+body[dir="rtl"] .entry-content ol > li,
+.rtl .entry-content ol > li {
+    padding-right: 50px !important;
+    padding-left: 18px !important;
+}
+
+/* Ordered list nth-child colored borders — remove left border in RTL
+   (style-base.css applies border-left-color per nth-child; RTL drops it) */
+html[dir="rtl"] .entry-content ol li,
+body[dir="rtl"] .entry-content ol li,
+.rtl .entry-content ol li {
+    border-left: 0 none !important;
+}
+
+html[dir="rtl"] .entry-content h1::after,
+html[dir="rtl"] .entry-content h2::after,
+html[dir="rtl"] .entry-content h3::after,
+html[dir="rtl"] .entry-content h4::after,
+html[dir="rtl"] .entry-content h1::before,
+html[dir="rtl"] .entry-content h2::before,
+html[dir="rtl"] .entry-content h3::before,
+html[dir="rtl"] .entry-content h4::before,
+body[dir="rtl"] .entry-content h1::after,
+body[dir="rtl"] .entry-content h2::after,
+body[dir="rtl"] .entry-content h3::after,
+body[dir="rtl"] .entry-content h4::after,
+body[dir="rtl"] .entry-content h2::before,
+body[dir="rtl"] .entry-content h3::before,
+.rtl .entry-content h1::after,
+.rtl .entry-content h2::after,
+.rtl .entry-content h3::after,
+.rtl .entry-content h4::after,
+.rtl .entry-content h1::before,
+.rtl .entry-content h2::before,
+.rtl .entry-content h3::before,
+.rtl .entry-content h4::before {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* H3 side-bar accent flip (style-base applies border-left to .entry-content h3) */
+html[dir="rtl"] .entry-content h3,
+body[dir="rtl"] .entry-content h3,
+.rtl .entry-content h3 {
+    border-left: 0 none !important;
+    padding-left: 0 !important;
+    border-right: 4px solid var(--gold-accent, currentColor) !important;
+    padding-right: 14px !important;
+}
+
+/* AI-generated blue tip callouts (inline border-left: 4px solid #3b82f6) */
+html[dir="rtl"] .entry-content [style*="border-left"][style*="#3b82f6"],
+html[dir="rtl"] .entry-content [style*="border-left"][style*="#3B82F6"],
+body[dir="rtl"] .entry-content [style*="border-left"][style*="#3b82f6"],
+body[dir="rtl"] .entry-content [style*="border-left"][style*="#3B82F6"],
+.rtl .entry-content [style*="border-left"][style*="#3b82f6"],
+.rtl .entry-content [style*="border-left"][style*="#3B82F6"] {
+    border-left: 0 none !important;
+    border-right: 4px solid #3b82f6 !important;
+    border-radius: 8px 0 0 8px !important;
+}
+
+
+/* ==========================================================================
+   RTL submenu positioning
+   --------------------------------------------------------------------------
+   Astra's default submenu uses `left: 0`, which extends the dropdown off
+   the LEFT of its parent in RTL. Anchor first-level submenus to the
+   right edge, fly nested submenus out to the LEFT, and right-align text.
+   ========================================================================== */
+
+body.rtl .main-header-menu .sub-menu,
+body.rtl .main-navigation .sub-menu,
+body.rtl .ast-primary-header .main-header-menu > .menu-item > .sub-menu,
+html[dir="rtl"] .main-header-menu .sub-menu {
+    right: 0 !important;
+    left: auto !important;
+}
+
+body.rtl .main-header-menu .sub-menu .sub-menu,
+body.rtl .main-navigation .sub-menu .sub-menu,
+html[dir="rtl"] .main-header-menu .sub-menu .sub-menu {
+    right: 100% !important;
+    left: auto !important;
+    top: 0 !important;
+}
+
+body.rtl .main-header-menu .sub-menu li > a,
+html[dir="rtl"] .main-header-menu .sub-menu li > a {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+
+/* ==========================================================================
+   RTL table cells
+   --------------------------------------------------------------------------
+   Astra ships `.entry-content table td { text-align: left; }` hardcoded,
+   which strands cell text on the left even when surrounding content
+   flows right-to-left. Rescope to respect document direction.
+   ========================================================================== */
+
+body.rtl .entry-content table td,
+body.rtl .entry-content table th,
+html[dir="rtl"] .entry-content table td,
+html[dir="rtl"] .entry-content table th {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+
+/* ==========================================================================
+   RTL text-align — broad container coverage
+   --------------------------------------------------------------------------
+   Covers archive excerpts, entry titles/headers, blockquotes, and
+   read-more links not caught by the entry-content rules above.
+   ========================================================================== */
+
+body.rtl .ast-excerpt-container,
+body.rtl .ast-excerpt-container p,
+body.rtl .entry-content,
+body.rtl .entry-content p,
+body.rtl .entry-content li,
+body.rtl .entry-content blockquote,
+body.rtl .entry-title,
+body.rtl .entry-header,
+body.rtl .ast-article-post .entry-title,
+body.rtl .ast-read-more-container,
+html[dir="rtl"] .ast-excerpt-container,
+html[dir="rtl"] .ast-excerpt-container p,
+html[dir="rtl"] .entry-content,
+html[dir="rtl"] .entry-content p,
+html[dir="rtl"] .entry-content li,
+html[dir="rtl"] .entry-content blockquote,
+html[dir="rtl"] .entry-title,
+html[dir="rtl"] .entry-header,
+html[dir="rtl"] .ast-read-more-container {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+
+/* ==========================================================================
+   RTL "Read More" label (Hebrew)
+   --------------------------------------------------------------------------
+   Astra hides the inline "Read More »" via font-size:0 and injects the
+   visible label through ::after. Override the pseudo content for RTL
+   sites without any PHP/template edits. To localize differently per site
+   (e.g. Arabic "اقرأ المزيد"), override in that site's Additional CSS.
+   ========================================================================== */
+
+body.rtl .ast-read-more-container a::after,
+body.rtl .read-more a::after,
+body.rtl .ast-read-more::after,
+html[dir="rtl"] .ast-read-more-container a::after,
+html[dir="rtl"] .read-more a::after,
+html[dir="rtl"] .ast-read-more::after {
+    content: "קרא עוד «" !important;
+    font-size: 1rem !important;
+}
+
+body.rtl .ast-read-more-container a,
+body.rtl .read-more a,
+html[dir="rtl"] .ast-read-more-container a,
+html[dir="rtl"] .read-more a {
+    font-size: 0 !important;
+}
